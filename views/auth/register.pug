@@ -1,0 +1,30 @@
+extends ../layout
+
+block content
+  h2 Register
+  
+  if errors
+    .alert.alert-error
+      ul
+        each error in errors
+          li= error.msg
+  
+  form(method="POST", action="/auth/register")
+    .form-group
+      label(for="username") Username:
+      input(type="text", id="username", name="username", value=formData ? formData.username : '', required)
+    
+    .form-group
+      label(for="email") Email:
+      input(type="email", id="email", name="email", value=formData ? formData.email : '', required)
+    
+    .form-group
+      label(for="password") Password:
+      input(type="password", id="password", name="password", required)
+    
+    .form-group
+      label(for="confirmPassword") Confirm Password:
+      input(type="password", id="confirmPassword", name="confirmPassword", required)
+    
+    button(type="submit").btn Register
+    a(href="/auth/login").btn.btn-secondary Already have an account? Login

@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  h2 All Movies
+  
+  if movies && movies.length > 0
+    .movie-grid
+      each movie in movies
+        .movie-card
+          h3: a(href=`/movies/${movie._id}`)= movie.name
+          p Year: #{movie.year}
+          p Rating: #{movie.rating}/10
+          p= movie.description.substring(0, 100) + '...'
+          if user && user.id === movie.createdBy._id.toString()
+            .movie-actions
+              a(href=`/movies/${movie._id}/edit`).btn Edit
+              form(action=`/movies/${movie._id}/delete`, method="POST", onsubmit="return confirm('Are you sure?')")
+                button(type="submit").btn.btn-danger Delete
+  else
+    p No movies found.

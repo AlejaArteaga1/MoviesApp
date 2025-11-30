@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+  h2 Login
+  
+  if errors
+    .alert.alert-error
+      ul
+        each error in errors
+          li= error.msg
+  
+  form(method="POST", action="/auth/login")
+    .form-group
+      label(for="username") Username or Email:
+      input(type="text", id="username", name="username", value=formData ? formData.username : '', required)
+    
+    .form-group
+      label(for="password") Password:
+      input(type="password", id="password", name="password", required)
+    
+    button(type="submit").btn Login
+    a(href="/auth/register").btn.btn-secondary Don't have an account? Register

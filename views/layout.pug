@@ -1,0 +1,32 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Movie Database
+    link(rel="stylesheet", href="/styles.css")
+  body
+    header
+      nav
+        .container
+          h1 Movie Database
+          ul.nav-links
+            li: a(href="/") Home
+            if user
+              li: a(href="/movies/add") Add Movie
+              li: span Welcome, #{user.username}
+              li
+                form(action="/auth/logout", method="POST")
+                  button(type="submit") Logout
+            else
+              li: a(href="/auth/login") Login
+              li: a(href="/auth/register") Register
+    
+    main.container
+      if success
+        .alert.alert-success= success
+      if error
+        .alert.alert-error= error
+      block content
+
+    script(src="/script.js")
