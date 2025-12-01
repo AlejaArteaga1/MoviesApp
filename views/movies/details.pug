@@ -18,5 +18,4 @@ block content
         a(href=`/movies/${movie._id}/edit`).btn Edit
         form(action=`/movies/${movie._id}/delete`, method="POST", onsubmit="return confirm('Are you sure?')")
           button(type="submit").btn.btn-danger Delete
-    
-    a(href="/").btn.btn-secondary Back to Movies
+        a(href="/").btn.btn-secondary Back to Movies
